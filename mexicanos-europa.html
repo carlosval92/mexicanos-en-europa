@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mexicanos en Europa</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #006847;
+    --rojo: #CE1126;
+    --blanco: #F8F5EE;
+    --negro: #0D0D0D;
+    --gris: #1A1A1A;
+    --gris2: #2A2A2A;
+    --gris3: #3A3A3A;
+    --oro: #FFD700;
+    --texto-muted: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--negro);
+    color: var(--blanco);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* FONDO */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 40% at 20% 10%, rgba(0,104,71,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 90%, rgba(206,17,38,0.12) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 0 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(16px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-flag {
+    display: flex;
+    width: 28px;
+    height: 20px;
+    border-radius: 3px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .logo-flag span {
+    flex: 1;
+  }
+
+  .logo-flag span:nth-child(1) { background: var(--verde); }
+  .logo-flag span:nth-child(2) { background: var(--blanco); }
+  .logo-flag span:nth-child(3) { background: var(--rojo); }
+
+  .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    color: var(--blanco);
+  }
+
+  .logo-text span { color: var(--verde); }
+
+  nav { display: flex; gap: 0; }
+
+  nav button {
+    background: none;
+    border: none;
+    color: var(--texto-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0 1.1rem;
+    height: 64px;
+    cursor: pointer;
+    transition: color 0.2s, border-bottom 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+
+  nav button.active, nav button:hover {
+    color: var(--blanco);
+    border-bottom-color: var(--verde);
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 1;
+    padding: 3.5rem 2rem 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0,104,71,0.2);
+    border: 1px solid rgba(0,104,71,0.4);
+    border-radius: 100px;
+    padding: 4px 12px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #4ade80;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-tag .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4ade80;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    letter-spacing: 0.04em;
+    line-height: 0.95;
+    color: var(--blanco);
+    margin-bottom: 0.6rem;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--verde);
+    -webkit-text-stroke: 0px;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+    color: var(--texto-muted);
+    max-width: 500px;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--blanco);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--texto-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+
+  .stat-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.1);
+    align-self: stretch;
+  }
+
+  /* MAIN LAYOUT */
+  .main-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+  }
+
+  /* SECTION TITLES */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    margin-top: 2.5rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.06em;
+    color: var(--blanco);
+  }
+
+  .section-count {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--texto-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    background: var(--gris2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--texto-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .tab.active {
+    background: var(--verde);
+    border-color: var(--verde);
+    color: white;
+  }
+
+  .tab:hover:not(.active) {
+    border-color: rgba(255,255,255,0.2);
+    color: var(--blanco);
+  }
+
+  /* PLAYERS GRID */
+  .players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .player-card {
+    background: var(--gris);
+    padding: 1.4rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+  }
+
+  .player-card:hover {
+    background: var(--gris2);
+  }
+
+  .player-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--verde);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .player-card:hover::before { opacity: 1; }
+
+  .player-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+  }
+
+  .player-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--gris3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--blanco);
+    flex-shrink: 0;
+    border: 2px solid rgba(255,255,255,0.08);
+    overflow: hidden;
+  }
+
+  .player-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .player-info { flex: 1; min-width: 0; }
+
+  .player-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .player-club {
+    font-size: 0.78rem;
+    color: var(--texto-muted);
+    margin-top: 1px;
+  }
+
+  .player-pos {
+    background: rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--texto-muted);
+    flex-shrink: 0;
+  }
+
+  .player-stats-row {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .mini-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .mini-stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.25rem;
+    color: var(--blanco);
+    line-height: 1;
+  }
+
+  .mini-stat-lbl {
+    font-size: 0.65rem;
+    color: var(--texto-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .player-league-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 100px;
+    padding: 3px 9px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--texto-muted);
+    margin-top: 10px;
+  }
+
+  .league-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  /* MATCHES */
+  .matches-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .match-row {
+    background: var(--gris);
+    padding: 1rem 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    transition: background 0.2s;
+    flex-wrap: wrap;
+  }
+
+  .match-row:hover { background: var(--gris2); }
+
+  .match-date-col {
+    min-width: 80px;
+    flex-shrink: 0;
+  }
+
+  .match-date-day {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--blanco);
+    line-height: 1;
+  }
+
+  .match-date-rest {
+    font-size: 0.7rem;
+    color: var(--texto-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .match-sep {
+    width: 1px;
+    height: 36px;
+    background: rgba(255,255,255,0.08);
+    flex-shrink: 0;
+  }
+
+  .match-teams {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .match-teams-line {
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .match-competition {
+    font-size: 0.72rem;
+    color: var(--texto-muted);
+    margin-top: 2px;
+  }
+
+  .match-player-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0,104,71,0.15);
+    border: 1px solid rgba(0,104,71,0.3);
+    border-radius: 100px;
+    padding: 4px 10px;
+    flex-shrink: 0;
+  }
+
+  .match-player-badge img {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .match-player-name {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #4ade80;
+  }
+
+  .match-time {
+    background: rgba(255,255,255,0.06);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+
+  /* AI SECTION */
+  .ai-panel {
+    background: var(--gris);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 1.6rem;
+    margin-top: 2.5rem;
+  }
+
+  .ai-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+
+  .ai-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--verde), #00a86b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+  }
+
+  .ai-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .ai-subtitle {
+    font-size: 0.75rem;
+    color: var(--texto-muted);
+  }
+
+  .ai-input-row {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  .ai-input {
+    flex: 1;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 0.7rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    color: var(--blanco);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .ai-input::placeholder { color: var(--texto-muted); }
+  .ai-input:focus { border-color: var(--verde); }
+
+  .ai-btn {
+    background: var(--verde);
+    border: none;
+    border-radius: 10px;
+    padding: 0 1.2rem;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    white-space: nowrap;
+  }
+
+  .ai-btn:hover { background: #007a55; }
+  .ai-btn:active { transform: scale(0.97); }
+  .ai-btn:disabled { background: var(--gris3); cursor: not-allowed; }
+
+  .ai-response {
+    margin-top: 1rem;
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #ccc;
+    display: none;
+    border-left: 3px solid var(--verde);
+  }
+
+  .ai-response.visible { display: block; }
+  .ai-response.loading { color: var(--texto-muted); font-style: italic; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    background: var(--gris);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 480px;
+    padding: 2rem;
+    transform: translateY(20px) scale(0.97);
+    transition: transform 0.25s;
+  }
+
+  .modal-overlay.open .modal {
+    transform: translateY(0) scale(1);
+  }
+
+  .modal-close {
+    background: rgba(255,255,255,0.08);
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    color: var(--blanco);
+    cursor: pointer;
+    font-size: 1rem;
+    float: right;
+    transition: background 0.2s;
+  }
+
+  .modal-close:hover { background: rgba(255,255,255,0.15); }
+
+  .modal-player-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    clear: both;
+  }
+
+  .modal-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--gris3);
+    border: 3px solid var(--verde);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    overflow: hidden;
+  }
+
+  .modal-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+  .modal-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  .modal-club {
+    font-size: 0.85rem;
+    color: var(--texto-muted);
+    margin-top: 2px;
+  }
+
+  .modal-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1.2rem;
+  }
+
+  .modal-stat {
+    background: var(--gris2);
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .modal-stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--blanco);
+    line-height: 1;
+  }
+
+  .modal-stat-lbl {
+    font-size: 0.65rem;
+    color: var(--texto-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+
+  .modal-bio {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: #bbb;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 1rem;
+  }
+
+  .modal-next-match {
+    background: rgba(0,104,71,0.12);
+    border: 1px solid rgba(0,104,71,0.25);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    margin-top: 1rem;
+    font-size: 0.82rem;
+  }
+
+  .modal-next-match strong {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #4ade80;
+    margin-bottom: 4px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    header { padding: 0 1rem; }
+    nav button { padding: 0 0.7rem; font-size: 0.72rem; }
+    .hero { padding: 2rem 1rem 1.5rem; }
+    .main-content { padding: 0 1rem 3rem; }
+    .stats-bar { gap: 1.2rem; }
+    .players-grid { grid-template-columns: 1fr; }
+  }
+
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+
+  /* Loading spinner */
+  .spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255,255,255,0.2);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .liga-tag {
+    display: inline-block;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-left: 6px;
+  }
+
+  /* ---- FEATURED TODAY STRIP ---- */
+  .today-strip {
+    margin-bottom: 0;
+  }
+
+  .today-strip-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+
+  .today-strip-label h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.06em;
+    color: var(--blanco);
+  }
+
+  .today-strip-label .today-date-pill {
+    background: rgba(0,104,71,0.2);
+    border: 1px solid rgba(0,104,71,0.4);
+    border-radius: 100px;
+    padding: 3px 12px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4ade80;
+  }
+
+  .today-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    margin-bottom: 0.5rem;
+  }
+
+  .today-card {
+    background: var(--gris);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 1.3rem 1.4rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+
+  .today-card:hover {
+    border-color: rgba(255,255,255,0.14);
+    transform: translateY(-2px);
+  }
+
+  .today-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,104,71,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .today-card.is-live {
+    border-color: rgba(206,17,38,0.4);
+    background: linear-gradient(135deg, rgba(206,17,38,0.08) 0%, var(--gris) 60%);
+  }
+
+  .today-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.9rem;
+  }
+
+  .today-card-comp {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--texto-muted);
+  }
+
+  .today-card-teams {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.35rem;
+    letter-spacing: 0.03em;
+    line-height: 1.15;
+    color: var(--blanco);
+    margin-bottom: 0.8rem;
+  }
+
+  .today-card-teams .vs {
+    font-size: 0.9rem;
+    color: var(--texto-muted);
+    margin: 0 6px;
+  }
+
+  .today-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .today-card-player {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .today-card-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--gris3);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.65rem;
+    flex-shrink: 0;
+  }
+
+  .today-card-player-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--blanco);
+  }
+
+  .today-card-player-club {
+    font-size: 0.68rem;
+    color: var(--texto-muted);
+  }
+
+  .no-today {
+    background: var(--gris);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 1.5rem;
+    color: var(--texto-muted);
+    font-size: 0.88rem;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  /* ---- END FEATURED TODAY ---- */
+  .match-time-pill {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255,255,255,0.06);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    color: var(--blanco);
+    white-space: nowrap;
+  }
+
+  /* Badge EN VIVO animado */
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(206,17,38,0.18);
+    border: 1px solid rgba(206,17,38,0.5);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ff6b6b;
+    white-space: nowrap;
+    animation: livePulseBox 2.5s ease-in-out infinite;
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff4444;
+    flex-shrink: 0;
+    animation: livePulseDot 1.2s ease-in-out infinite;
+  }
+
+  @keyframes livePulseBox {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(206,17,38,0); }
+    50%       { box-shadow: 0 0 0 4px rgba(206,17,38,0.15); }
+  }
+
+  @keyframes livePulseDot {
+    0%, 100% { transform: scale(1);   opacity: 1; }
+    50%       { transform: scale(1.4); opacity: 0.6; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-flag">
+      <span></span><span></span><span></span>
+    </div>
+    <span class="logo-text">MEXICANOS <span>EN EUROPA</span></span>
+  </div>
+  <nav>
+    <button onclick="showView('jugadores', this)">Jugadores</button>
+    <button class="active" onclick="showView('partidos', this)">Partidos</button>
+    <button onclick="showView('mapa', this)">Ligas</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">
+    <span class="dot"></span>
+    Temporada 2025–26
+  </div>
+  <h1>La Legión<br><em>Mexicana</em></h1>
+  <p>Sigue a los futbolistas mexicanos en el fútbol europeo. Partidos, estadísticas y noticias en un solo lugar, de cara al Mundial 2026.</p>
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num">20+</span>
+      <span class="stat-label">Jugadores</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">10</span>
+      <span class="stat-label">Ligas</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">8</span>
+      <span class="stat-label">Países</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">3</span>
+      <span class="stat-label">UEFA Torneos</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+  <!-- JUGADORES VIEW -->
+  <div id="view-jugadores" class="view-section">
+    <div class="section-header">
+      <span class="section-title">Jugadores</span>
+      <span class="section-count">20 activos</span>
+    </div>
+    <div class="tabs">
+      <button class="tab active" onclick="filterLeague('all', this)">Todos</button>
+      <button class="tab" onclick="filterLeague('laliga', this)">LaLiga</button>
+      <button class="tab" onclick="filterLeague('serie_a', this)">Serie A</button>
+      <button class="tab" onclick="filterLeague('premier', this)">Premier League</button>
+      <button class="tab" onclick="filterLeague('eredivisie', this)">Eredivisie</button>
+      <button class="tab" onclick="filterLeague('otros', this)">Otros</button>
+    </div>
+    <div class="players-grid" id="players-grid"></div>
+  </div>
+
+  <!-- PARTIDOS VIEW — PRINCIPAL -->
+  <div id="view-partidos" class="view-section active">
+    <!-- Partidos de HOY destacados -->
+    <div id="today-featured"></div>
+    <!-- Calendario completo -->
+    <div class="section-header" style="margin-top:2rem">
+      <span class="section-title">Calendario Mayo 2026</span>
+      <span class="section-count">Horarios CDT · Ciudad de México</span>
+    </div>
+    <div class="matches-list" id="matches-list"></div>
+  </div>
+
+  <!-- LIGAS/MAPA VIEW -->
+  <div id="view-mapa" class="view-section">
+    <div class="section-header">
+      <span class="section-title">Por Liga</span>
+    </div>
+    <div id="league-view"></div>
+  </div>
+
+  <!-- AI PANEL -->
+  <div class="ai-panel">
+    <div class="ai-panel-header">
+      <div class="ai-icon">🤖</div>
+      <div>
+        <div class="ai-title">Pregunta sobre los mexicanos en Europa</div>
+        <div class="ai-subtitle">Powered by Claude · Preguntas en español o inglés</div>
+      </div>
+    </div>
+    <div class="ai-input-row">
+      <input type="text" class="ai-input" id="ai-input" placeholder="¿Cuándo juega Santiago Giménez? ¿Cómo está Edson Álvarez?" onkeydown="if(event.key==='Enter') askAI()">
+      <button class="ai-btn" id="ai-btn" onclick="askAI()">Preguntar</button>
+    </div>
+    <div class="ai-response" id="ai-response"></div>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+const PLAYERS = [
+  {
+    id: 1, name: "Santiago Giménez", club: "AC Milan", country: "Italia", league: "serie_a",
+    pos: "DEL", age: 23, num: 7, goals: 0, apps: 0, assists: 0,
+    leagueColor: "#C41E3A", leagueName: "Serie A",
+    bio: "El 'Bebote' fichó con el AC Milan en enero 2025, convirtiéndose en el mexicano más caro de la historia del fútbol. Lamentablemente sufrió una rotura de ligamento en febrero 2026, por lo que su participación en el Mundial está en duda.",
+    nextMatch: "Fiorentina vs Genoa — Dom 10 May · 13:00 UTC",
+    initials: "SG", img: ""
+  },
+  {
+    id: 2, name: "Edson Álvarez", club: "Fenerbahçe", country: "Turquía", league: "otros",
+    pos: "MCD", age: 27, num: 14, goals: 2, apps: 28, assists: 3,
+    leagueColor: "#F5C518", leagueName: "Süper Lig",
+    bio: "Capitán de la selección mexicana y pilar en el Fenerbahçe. Participa en la Europa League 2026, siendo uno de los mexicanos más activos en torneos UEFA.",
+    nextMatch: "Konyaspor vs Fenerbahçe — HOY 9 May · 13:00 UTC (Süper Lig)",
+    initials: "EA", img: ""
+  },
+  {
+    id: 3, name: "Raúl Jiménez", club: "Fulham", country: "Inglaterra", league: "premier",
+    pos: "DEL", age: 33, num: 9, goals: 5, apps: 22, assists: 4,
+    leagueColor: "#3D195B", leagueName: "Premier League",
+    bio: "El veterano delantero continúa activo en la Premier League con el Fulham. Pese a su edad, sigue aportando goles y experiencia en uno de los torneos más competitivos del mundo.",
+    nextMatch: "Fulham vs Bournemouth — HOY 9 May · 15:00 CDT (Premier League)",
+    initials: "RJ", img: ""
+  },
+  {
+    id: 4, name: "Orbelín Pineda", club: "AEK Atenas", country: "Grecia", league: "otros",
+    pos: "MC", age: 28, num: 10, goals: 8, apps: 32, assists: 9,
+    leagueColor: "#FFD700", leagueName: "Super League Grecia",
+    bio: "El 'Maguito' se ha consolidado como uno de los mejores de la liga griega. Clasificó directamente a los octavos de la Conference League 2026 con el AEK Atenas, siendo uno de sus jugadores más importantes.",
+    nextMatch: "AEK Atenas vs PAOK — 12 May, 20:00 EEST",
+    initials: "OP", img: ""
+  },
+  {
+    id: 5, name: "Obed Vargas", club: "Atlético de Madrid", country: "España", league: "laliga",
+    pos: "MCD", age: 20, num: 24, goals: 0, apps: 4, assists: 0,
+    leagueColor: "#EF0107", leagueName: "LaLiga",
+    bio: "La gran apuesta del mercado invernal 2026. El joven mediocampista llegó al Atlético de Madrid desde la MLS, siendo dirigido por Diego Simeone. Representa la nueva generación mexicana en Europa.",
+    nextMatch: "Atlético Madrid vs Celta Vigo — HOY 9 May · 11:30 UTC (LaLiga)",
+    initials: "OV", img: ""
+  },
+  {
+    id: 6, name: "Álvaro Fidalgo", club: "Real Betis", country: "España", league: "laliga",
+    pos: "MC", age: 26, num: 16, goals: 3, apps: 14, assists: 5,
+    leagueColor: "#00954C", leagueName: "LaLiga",
+    bio: "El naturalizado mexicano fue fichado por el Betis de Sevilla en el mercado de invierno 2026, marcando el regreso de la presencia mexicana ininterrumpida en LaLiga desde la temporada 1999-2000.",
+    nextMatch: "Real Sociedad vs Real Betis — HOY 9 May · 14:00 UTC (LaLiga)",
+    initials: "AF", img: ""
+  },
+  {
+    id: 7, name: "Johan Vázquez", club: "Genoa", country: "Italia", league: "serie_a",
+    pos: "DEF", age: 26, num: 5, goals: 1, apps: 27, assists: 2,
+    leagueColor: "#E32219", leagueName: "Serie A",
+    bio: "Defensa central titular en el Genoa y uno de los capitanes del equipo. Se ha consolidado como uno de los referentes de la zaga del Grifone en el Calcio italiano.",
+    nextMatch: "Fiorentina vs Genoa — Dom 10 May · 13:00 UTC (Serie A)",
+    initials: "JV", img: ""
+  },
+  {
+    id: 8, name: "Julián Araujo", club: "Celtic", country: "Escocia", league: "otros",
+    pos: "LAT", age: 23, num: 2, goals: 1, apps: 16, assists: 3,
+    leagueColor: "#16A34A", leagueName: "Scottish Premiership",
+    bio: "Lateral derecho que llegó al Celtic en el mercado de invierno 2026. Participa en la Europa League con el club escocés y busca ganarse un lugar en la convocatoria del Mundial.",
+    nextMatch: "Celtic vs Rangers — 14 May, 17:30 BST",
+    initials: "JA", img: ""
+  },
+  {
+    id: 9, name: "César Montes", club: "Almería", country: "España", league: "laliga",
+    pos: "DEF", age: 28, num: 3, goals: 2, apps: 30, assists: 1,
+    leagueColor: "#BF0000", leagueName: "LaLiga",
+    bio: "El 'Cachorro' es titular indiscutible y uno de los mejores defensas centrales de su equipo. Con más minutos en el Tri que cualquier jugador en la era Vasco Aguirre, es pieza clave de México.",
+    nextMatch: "Almería vs Girona — 13 May, 19:00 CEST",
+    initials: "CM", img: ""
+  },
+  {
+    id: 10, name: "Jorge Sánchez", club: "PAOK", country: "Grecia", league: "otros",
+    pos: "LAT", age: 26, num: 22, goals: 0, apps: 12, assists: 4,
+    leagueColor: "#000000", leagueName: "Super League Grecia",
+    bio: "El lateral derecho regresó a Europa al PAOK de Grecia, su tercera aventura en el Viejo Continente tras el Ajax y el Porto. Participa en la Europa League 2026 con el club griego.",
+    nextMatch: "PAOK vs AEK Atenas — 12 May, 20:00 EEST",
+    initials: "JS", img: ""
+  },
+  {
+    id: 11, name: "César Huerta", club: "Brøndby IF", country: "Dinamarca", league: "otros",
+    pos: "EXT", age: 24, num: 11, goals: 3, apps: 18, assists: 6,
+    leagueColor: "#F5C518", leagueName: "Superliga Dinamarca",
+    bio: "El 'Chino' se recuperó de una lesión y volvió a la actividad en Dinamarca. Atacante con velocidad desbordante, busca recuperar su protagonismo para asegurar su lugar en la lista mundialista.",
+    nextMatch: "Brøndby vs FC Copenhagen — 15 May, 19:00 CET",
+    initials: "CH", img: ""
+  },
+  {
+    id: 12, name: "Rodrigo Huescas", club: "FC Copenhagen", country: "Dinamarca", league: "otros",
+    pos: "EXT", age: 21, num: 77, goals: 4, apps: 20, assists: 7,
+    leagueColor: "#00ADEF", leagueName: "Champions League",
+    bio: "Debutó en la UEFA Champions League esta temporada, aunque una lesión lo complicó. Uno de los talentos más jóvenes de la legión mexicana en Europa con proyección enorme.",
+    nextMatch: "FC Copenhagen vs Brøndby — 15 May, 19:00 CET",
+    initials: "RH", img: ""
+  }
+];
+
+// Horarios en CDT (UTC−5) — Ciudad de México
+const MATCHES = [
+  // HOY — 9 May 2026
+  { isoDate: "2026-05-09", date: "9 May", day: "HOY", time: "6:30 CDT", utcH: 11, utcM: 30, teams: "Atlético Madrid vs Celta Vigo", competition: "LaLiga · España", player: "Obed Vargas" },
+  { isoDate: "2026-05-09", date: "9 May", day: "HOY", time: "8:00 CDT",  utcH: 13, utcM: 0,  teams: "Konyaspor vs Fenerbahçe",     competition: "Süper Lig · Turquía",    player: "Edson Álvarez" },
+  { isoDate: "2026-05-09", date: "9 May", day: "HOY", time: "9:00 CDT",  utcH: 14, utcM: 0,  teams: "Real Sociedad vs Real Betis",  competition: "LaLiga · España",        player: "Álvaro Fidalgo" },
+  // 10 May
+  { isoDate: "2026-05-10", date: "10 May", day: "Dom", time: "5:00 CDT",  utcH: 10, utcM: 0,  teams: "Fulham vs Bournemouth",   competition: "Premier League · Inglaterra", player: "Raúl Jiménez" },
+  { isoDate: "2026-05-10", date: "10 May", day: "Dom", time: "8:00 CDT",  utcH: 13, utcM: 0,  teams: "Fiorentina vs Genoa",     competition: "Serie A · Italia",           player: "Johan Vázquez" },
+  { isoDate: "2026-05-10", date: "10 May", day: "Dom", time: "9:00 CDT",  utcH: 14, utcM: 0,  teams: "Barcelona vs Real Madrid", competition: "LaLiga · España",           player: "— (sin mexicano)" },
+  // 12 May
+  { isoDate: "2026-05-12", date: "12 May", day: "Mar", time: "8:00 CDT",  utcH: 13, utcM: 0,  teams: "Real Betis vs Elche",         competition: "LaLiga · España", player: "Álvaro Fidalgo" },
+  { isoDate: "2026-05-12", date: "12 May", day: "Mar", time: "9:30 CDT",  utcH: 14, utcM: 30, teams: "Osasuna vs Atlético Madrid",   competition: "LaLiga · España", player: "Obed Vargas" },
+  // 17 May
+  { isoDate: "2026-05-17", date: "17 May", day: "Dom", time: "7:00 CDT",  utcH: 12, utcM: 0,  teams: "Barcelona vs Real Betis",   competition: "LaLiga · España",            player: "Álvaro Fidalgo" },
+  { isoDate: "2026-05-17", date: "17 May", day: "Dom", time: "7:00 CDT",  utcH: 12, utcM: 0,  teams: "Atlético Madrid vs Girona", competition: "LaLiga · España",            player: "Obed Vargas" },
+  { isoDate: "2026-05-17", date: "17 May", day: "Dom", time: "10:00 CDT", utcH: 15, utcM: 0,  teams: "Fulham vs Wolves",          competition: "Premier League · Inglaterra", player: "Raúl Jiménez" },
+  // 18 May
+  { isoDate: "2026-05-18", date: "18 May", day: "Lun", time: "10:00 CDT", utcH: 15, utcM: 0,  teams: "Genoa vs AC Milan", competition: "Serie A · Italia", player: "Johan Vázquez" },
+  // 24 May
+  { isoDate: "2026-05-24", date: "24 May", day: "Dom", time: "7:00 CDT",  utcH: 12, utcM: 0,  teams: "Atlético Madrid vs Villarreal", competition: "LaLiga · Última jornada",            player: "Obed Vargas" },
+  { isoDate: "2026-05-24", date: "24 May", day: "Dom", time: "10:00 CDT", utcH: 15, utcM: 0,  teams: "Fulham vs Newcastle",          competition: "Premier League · Última jornada",   player: "Raúl Jiménez" },
+  // 25 May
+  { isoDate: "2026-05-25", date: "25 May", day: "Lun", time: "10:00 CDT", utcH: 15, utcM: 0,  teams: "Lecce vs Genoa", competition: "Serie A · Última jornada", player: "Johan Vázquez" },
+];
+
+const LEAGUE_COLORS = {
+  laliga: "#EF0107", serie_a: "#C41E3A", premier: "#3D195B",
+  eredivisie: "#EF7D00", otros: "#555"
+};
+
+let activeLeague = "all";
+
+function renderPlayers(league = "all") {
+  const grid = document.getElementById("players-grid");
+  const filtered = league === "all" ? PLAYERS : PLAYERS.filter(p => p.league === league);
+  grid.innerHTML = filtered.map(p => `
+    <div class="player-card" onclick="openModal(${p.id})">
+      <div class="player-header">
+        <div class="player-avatar">${p.initials}</div>
+        <div class="player-info">
+          <div class="player-name">${p.name}</div>
+          <div class="player-club">🏟 ${p.club} · ${p.country}</div>
+        </div>
+        <span class="player-pos">${p.pos}</span>
+      </div>
+      <div class="player-stats-row">
+        <div class="mini-stat">
+          <div class="mini-stat-val">${p.apps}</div>
+          <div class="mini-stat-lbl">Partidos</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val">${p.goals}</div>
+          <div class="mini-stat-lbl">Goles</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val">${p.assists}</div>
+          <div class="mini-stat-lbl">Asist.</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val">${p.age}</div>
+          <div class="mini-stat-lbl">Años</div>
+        </div>
+      </div>
+      <div class="player-league-badge">
+        <span class="league-dot" style="background:${p.leagueColor}"></span>
+        ${p.leagueName}
+      </div>
+    </div>
+  `).join("");
+}
+
+// Returns true if right now is within [kickoff UTC, kickoff+105min UTC]
+function isMatchLive(m) {
+  const now = new Date();
+  const kick = new Date(m.isoDate + 'T' + String(m.utcH).padStart(2,'0') + ':' + String(m.utcM).padStart(2,'0') + ':00Z');
+  const end  = new Date(kick.getTime() + 105 * 60 * 1000);
+  return now >= kick && now <= end;
+}
+
+function isToday(isoDate) {
+  const now = new Date();
+  const y = now.getUTCFullYear(), mo = now.getUTCMonth()+1, d = now.getUTCDate();
+  const [iy, im, id] = isoDate.split('-').map(Number);
+  return y===iy && mo===im && d===id;
+}
+
+function renderMatches() {
+  const list = document.getElementById("matches-list");
+  let html = "";
+  let lastDate = "";
+  MATCHES.forEach((m, idx) => {
+    const today = isToday(m.isoDate);
+    const live  = isMatchLive(m);
+    if (m.date !== lastDate) {
+      lastDate = m.date;
+      html += `<div class="match-date-header" style="background:${today ? 'rgba(0,104,71,0.15)' : 'rgba(255,255,255,0.02)'}; padding:7px 20px; display:flex; align-items:center; gap:8px; border-top:1px solid rgba(255,255,255,0.05);">
+        <span style="font-family:'Bebas Neue',sans-serif; font-size:0.95rem; letter-spacing:0.08em; color:${today ? '#4ade80' : 'var(--texto-muted)'};">${today ? '⚡ HOY — ' : ''}${m.date}</span>
+      </div>`;
+    }
+    const isSkip = m.player.startsWith("—");
+    const liveBadge = live
+      ? `<span class="live-badge" id="live-${idx}"><span class="live-dot"></span>EN VIVO</span>`
+      : `<span class="match-time-pill" id="live-${idx}">${m.time}</span>`;
+    html += `
+    <div class="match-row" style="${isSkip ? 'opacity:0.4' : ''}${live ? ';background:rgba(206,17,38,0.05);' : ''}">
+      <div style="min-width:96px; flex-shrink:0; display:flex; align-items:center;">
+        ${liveBadge}
+      </div>
+      <div class="match-sep"></div>
+      <div class="match-teams">
+        <div class="match-teams-line">${m.teams}</div>
+        <div class="match-competition">${m.competition}</div>
+      </div>
+      ${!isSkip ? `<div class="match-player-badge"><span class="match-player-name">🇲🇽 ${m.player}</span></div>` : `<div style="font-size:0.72rem;color:var(--texto-muted);font-style:italic;flex-shrink:0">Sin mexicano</div>`}
+    </div>`;
+  });
+  list.innerHTML = html;
+}
+
+function renderTodayFeatured() {
+  const container = document.getElementById('today-featured');
+  if (!container) return;
+
+  const todayMatches = MATCHES.filter(m => isToday(m.isoDate) && !m.player.startsWith('—'));
+  const now = new Date();
+  const weekdays = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const months   = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const dayName  = weekdays[now.getDay()];
+  const dayNum   = now.getDate();
+  const monName  = months[now.getMonth()];
+
+  if (!todayMatches.length) {
+    container.innerHTML = `
+      <div class="today-strip">
+        <div class="today-strip-label">
+          <h2>Hoy — ${dayName} ${dayNum} ${monName}</h2>
+        </div>
+        <div class="no-today">No hay mexicanos en acción hoy. Revisa el calendario de próximas fechas 👇</div>
+      </div>`;
+    return;
+  }
+
+  const player = (name) => PLAYERS.find(p => p.name === name || name.includes(p.name.split(' ')[0]));
+
+  const cards = todayMatches.map((m, idx) => {
+    const live = isMatchLive(m);
+    const p = player(m.player);
+    const initials = p ? p.initials : m.player.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    const [teamA, teamB] = m.teams.split(' vs ');
+    const timeBadge = live
+      ? `<span class="live-badge today-live-${idx}" style="font-size:0.65rem;padding:3px 8px"><span class="live-dot"></span>EN VIVO</span>`
+      : `<span class="match-time-pill today-time-${idx}" style="font-size:0.85rem;padding:3px 9px">${m.time}</span>`;
+    return `
+      <div class="today-card${live ? ' is-live' : ''}">
+        <div class="today-card-top">
+          <span class="today-card-comp">${m.competition}</span>
+          ${timeBadge}
+        </div>
+        <div class="today-card-teams">
+          ${teamA}<span class="vs">vs</span>${teamB}
+        </div>
+        <div class="today-card-bottom">
+          <div class="today-card-player">
+            <div class="today-card-avatar">${initials}</div>
+            <div>
+              <div class="today-card-player-name">🇲🇽 ${m.player}</div>
+              <div class="today-card-player-club">${p ? p.club : ''}</div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="today-strip">
+      <div class="today-strip-label">
+        <h2>Hoy — ${dayName} ${dayNum} ${monName}</h2>
+        <span class="today-date-pill">⚡ ${todayMatches.length} partido${todayMatches.length > 1 ? 's' : ''}</span>
+      </div>
+      <div class="today-cards">${cards}</div>
+    </div>`;
+}
+
+// Re-check live status every 30 seconds and swap badges in-place
+function tickLive() {
+  MATCHES.forEach((m, idx) => {
+    const live = isMatchLive(m);
+    const el = document.getElementById('live-' + idx);
+    if (el) {
+      if (live && !el.classList.contains('live-badge')) {
+        el.outerHTML = `<span class="live-badge" id="live-${idx}"><span class="live-dot"></span>EN VIVO</span>`;
+      } else if (!live && el.classList.contains('live-badge')) {
+        el.outerHTML = `<span class="match-time-pill" id="live-${idx}">${m.time}</span>`;
+      }
+    }
+    const tl = document.querySelector('.today-live-' + idx);
+    const tt = document.querySelector('.today-time-' + idx);
+    if (live && tt) {
+      tt.outerHTML = `<span class="live-badge today-live-${idx}" style="font-size:0.65rem;padding:3px 8px"><span class="live-dot"></span>EN VIVO</span>`;
+    } else if (!live && tl) {
+      tl.outerHTML = `<span class="match-time-pill today-time-${idx}" style="font-size:0.85rem;padding:3px 9px">${m.time}</span>`;
+    }
+  });
+}
+setInterval(tickLive, 30000);
+
+
+function renderLeagueView() {
+  const leagues = [
+    { key: "laliga", name: "LaLiga España", flag: "🇪🇸", color: "#EF0107" },
+    { key: "serie_a", name: "Serie A Italia", flag: "🇮🇹", color: "#C41E3A" },
+    { key: "premier", name: "Premier League", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", color: "#3D195B" },
+    { key: "otros", name: "Otras Ligas", flag: "🌍", color: "#555" },
+  ];
+  const container = document.getElementById("league-view");
+  container.innerHTML = leagues.map(lg => {
+    const players = PLAYERS.filter(p => p.league === lg.key);
+    if (!players.length) return "";
+    return `
+      <div style="margin-bottom:1.5rem;">
+        <div class="section-header" style="margin-top:0">
+          <span style="font-size:1.3rem">${lg.flag}</span>
+          <span class="section-title" style="font-size:1.2rem">${lg.name}</span>
+          <span class="section-count">${players.length} jugador${players.length > 1 ? 'es' : ''}</span>
+        </div>
+        <div class="players-grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
+          ${players.map(p => `
+            <div class="player-card" onclick="openModal(${p.id})">
+              <div class="player-header">
+                <div class="player-avatar">${p.initials}</div>
+                <div class="player-info">
+                  <div class="player-name">${p.name}</div>
+                  <div class="player-club">${p.club}</div>
+                </div>
+                <span class="player-pos">${p.pos}</span>
+              </div>
+              <div class="player-stats-row">
+                <div class="mini-stat"><div class="mini-stat-val">${p.apps}</div><div class="mini-stat-lbl">Partidos</div></div>
+                <div class="mini-stat"><div class="mini-stat-val">${p.goals}</div><div class="mini-stat-lbl">Goles</div></div>
+                <div class="mini-stat"><div class="mini-stat-val">${p.assists}</div><div class="mini-stat-lbl">Asist.</div></div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function openModal(id) {
+  const p = PLAYERS.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById("modal-body").innerHTML = `
+    <div class="modal-player-header">
+      <div class="modal-avatar">${p.initials}</div>
+      <div>
+        <div class="modal-name">${p.name}</div>
+        <div class="modal-club">${p.club} · ${p.country} · #${p.num}</div>
+      </div>
+    </div>
+    <div class="modal-stats-grid">
+      <div class="modal-stat"><div class="modal-stat-val">${p.apps}</div><div class="modal-stat-lbl">Partidos</div></div>
+      <div class="modal-stat"><div class="modal-stat-val">${p.goals}</div><div class="modal-stat-lbl">Goles</div></div>
+      <div class="modal-stat"><div class="modal-stat-val">${p.assists}</div><div class="modal-stat-lbl">Asistencias</div></div>
+    </div>
+    <div class="modal-bio">${p.bio}</div>
+    <div class="modal-next-match">
+      <strong>⚽ Próximo partido</strong>
+      ${p.nextMatch}
+    </div>
+    <div style="margin-top:1rem">
+      <div class="player-league-badge">
+        <span class="league-dot" style="background:${p.leagueColor}"></span>
+        ${p.leagueName}
+      </div>
+    </div>
+  `;
+  document.getElementById("modal-overlay").classList.add("open");
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById("modal-overlay")) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById("modal-overlay").classList.remove("open");
+}
+
+function filterLeague(league, btn) {
+  activeLeague = league;
+  document.querySelectorAll(".tabs .tab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderPlayers(league);
+}
+
+function showView(view, btn) {
+  document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
+  document.getElementById("view-" + view).classList.add("active");
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+async function askAI() {
+  const input = document.getElementById("ai-input");
+  const btn = document.getElementById("ai-btn");
+  const resp = document.getElementById("ai-response");
+  const question = input.value.trim();
+  if (!question) return;
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Preguntando...';
+  resp.className = "ai-response visible loading";
+  resp.textContent = "Consultando...";
+
+  const context = `Eres un asistente experto en fútbol mexicano en Europa. Aquí están los jugadores mexicanos activos en Europa en la temporada 2025-26:
+${PLAYERS.map(p => `- ${p.name}: ${p.club} (${p.country}), Liga: ${p.leagueName}, Posición: ${p.pos}, Partidos: ${p.apps}, Goles: ${p.goals}, Asistencias: ${p.assists}. ${p.bio}`).join('\n')}
+
+Próximos partidos:
+${MATCHES.map(m => `- ${m.date} ${m.time}: ${m.teams} (${m.competition}) — Juega: ${m.player}`).join('\n')}
+
+Responde de forma concisa, amigable y en el idioma en que te pregunten. Usa datos concretos.`;
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        system: context,
+        messages: [{ role: "user", content: question }]
+      })
+    });
+    const data = await response.json();
+    const text = data.content?.map(c => c.text || "").join("") || "No pude obtener respuesta.";
+    resp.className = "ai-response visible";
+    resp.innerHTML = text.replace(/\n/g, "<br>");
+  } catch (e) {
+    resp.className = "ai-response visible";
+    resp.textContent = "Error al conectar con el asistente. Intenta de nuevo.";
+  }
+
+  btn.disabled = false;
+  btn.textContent = "Preguntar";
+}
+
+// Init
+renderPlayers();
+renderTodayFeatured();
+renderMatches();
+renderLeagueView();
+
+// ESC to close modal
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeModalDirect();
+});
+</script>
+</body>
+</html>
